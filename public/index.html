@@ -125,13 +125,19 @@ body[data-world="fuel"] .switch .pill{transform:translateX(100%)}
 @media (min-width:1100px){
   :root{--pw:250px;--ph:500px}
   .world{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
-  .panel{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"stage ." "stage words" "stage steps" "stage ctas" "stage .";grid-template-rows:1fr auto auto auto 1fr;justify-items:stretch;column-gap:40px;row-gap:22px;padding:96px 44px 48px}
+  .panel{grid-template-columns:auto minmax(0,460px);justify-content:center;grid-template-areas:"stage ." "stage words" "stage steps" "stage ctas" "stage .";grid-template-rows:1fr auto auto auto 1fr;justify-items:stretch;column-gap:40px;row-gap:22px;padding:96px 44px 48px}
   .panel[data-w="fit"]{background:radial-gradient(70% 60% at 30% 45%,rgba(227,185,77,.11),transparent)}
   .panel[data-w="fuel"]{background:radial-gradient(70% 60% at 70% 45%,rgba(166,227,107,.10),transparent);border-left:1px solid rgba(255,255,255,.07)}
   .words{max-width:none}
   .h{font-size:clamp(46px,4.6vw,78px);white-space:nowrap}
   .lede{font-size:17px}
   .stage{align-self:center}
+  /* one screen, no scrolling: the strip goes and the footer links sit at the bottom edge */
+  .world{height:100vh;height:100dvh;min-height:660px}
+  .panel{padding:80px 44px 56px}
+  body .marq{display:none}
+  body .foot{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:6px 20px 12px;font-size:13px;pointer-events:none}
+  body .foot a,body .foot span{min-height:30px!important;pointer-events:auto}
   .world:hover .panel:not(:hover){opacity:.72;filter:saturate(.7)}
   .panel:hover .phone{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 70px -24px rgba(0,0,0,.85),0 0 130px -4px var(--a)}
 }
@@ -377,6 +383,12 @@ body[data-world="fuel"] .switch .pill{transform:translateX(100%)}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;padding:28px 20px 36px;font-size:14px;color:#B7BFB9}
 .foot a{min-height:44px;display:flex;align-items:center}
+@media (min-width:1100px) and (max-width:1279px){
+  .stage{zoom:.8}
+  .panel{column-gap:26px!important;padding-left:28px!important;padding-right:28px!important}
+  .panel h2,.panel .words h2{font-size:clamp(38px,4.4vw,56px)}
+  .chip{font-size:12.5px;padding-left:8px;padding-right:8px}
+}
 </style>
 <div class="marq" aria-hidden="true"><div class="tr">
   <span>Train it</span><b></b><span>Fuel it</span><b class="l"></b><span>Train it</span><b></b><span>Fuel it</span><b class="l"></b><span>Train it</span><b></b><span>Fuel it</span><b class="l"></b><span>Train it</span><b></b><span>Fuel it</span><b class="l"></b>
