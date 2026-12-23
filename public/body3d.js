@@ -83,7 +83,7 @@
         zones(mesh);
         host.appendChild(renderer.domElement);
         resize();
-        host.classList.add('ready');
+        host.classList.add('ready', 'fresh'); setTimeout(function () { host.classList.remove('fresh'); }, 1000);
         st.ready = true;
         if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(host);
         update();
