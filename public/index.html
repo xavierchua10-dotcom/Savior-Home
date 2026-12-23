@@ -18,136 +18,351 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: one page cut in two worlds. Black and gold for lifting, deep green for eating. They stack on a phone and sit side by side on a wide screen. */
-:root{--gold:#E3B94D;--ink-gold:#0C0A06;--leaf:#A6E36B;--ink-leaf:#08140D;--text:#F1EEE6;--display:'Oswald','Arial Narrow',sans-serif;--body:'Figtree',system-ui,sans-serif}
+/* Layout idea: one glowing phone is the whole show. A world switch recolours the page, and story steps play on the phone. */
+:root{--gold:#E3B94D;--leaf:#A6E36B;--text:#F1EEE6;--display:'Oswald','Arial Narrow',sans-serif;--body:'Figtree',system-ui,sans-serif;--a:#E3B94D;--ink:#0C0A06;--pw:252px;--ph:504px}
 *{box-sizing:border-box}
 html{color-scheme:dark}
-body{margin:0;background:var(--ink-gold);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5}
-h1,h2,p,ul{margin:0}
-ul{padding:0;list-style:none}
+body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:hidden;transition:background .7s}
+body[data-world="fuel"]{--a:#A6E36B;--ink:#08140D}
+h1,p{margin:0}
 a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+html{-webkit-tap-highlight-color:transparent}
+.phone,.chip,.btn,.switch{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>if(/[?&]coach=/.test(location.search)){location.replace("https://saviorfit.saviorfitlogger.com/"+location.search+location.hash)}</script>
 </head>
-<body>
+<body data-world="fit">
 
 <style>
-.top{position:absolute;z-index:2;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px}
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;transition:opacity .9s;will-change:transform}
+.aurora .g1{width:90vmax;height:90vmax;right:-40vmax;top:-45vmax;background:radial-gradient(closest-side,rgba(227,185,77,.36),transparent);animation:drift 17s ease-in-out infinite alternate}
+.aurora .g2{width:70vmax;height:70vmax;left:-35vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(255,140,60,.18),transparent);animation:drift 21s ease-in-out infinite alternate-reverse}
+.aurora .f1{width:90vmax;height:90vmax;right:-40vmax;top:-45vmax;background:radial-gradient(closest-side,rgba(166,227,107,.30),transparent);animation:drift 19s ease-in-out infinite alternate}
+.aurora .f2{width:70vmax;height:70vmax;left:-35vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(60,200,170,.18),transparent);animation:drift 23s ease-in-out infinite alternate-reverse}
+@media (max-width:1099px){
+body[data-world="fit"] .aurora .f1,body[data-world="fit"] .aurora .f2{opacity:0}
+body[data-world="fuel"] .aurora .g1,body[data-world="fuel"] .aurora .g2{opacity:0}
+}
+@media (min-width:1100px){
+.aurora .g1{right:auto;left:-38vmax;top:-48vmax}
+.aurora .f1{right:-38vmax;top:-48vmax}
+.aurora .g2{left:-30vmax;bottom:-40vmax}
+.aurora .f2{left:auto;right:-30vmax;bottom:-40vmax}
+.top .switch{display:none}
+body,body[data-world="fuel"]{--ink:#0A0B08}
+}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6vmax,5vmax,0) scale(1.12)}}
+.top{position:absolute;z-index:5;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px}
 .mark{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
-.jump{display:flex;gap:6px}
-.jump a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:22px;font-size:14px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.08)}
-.jump a:hover{background:rgba(255,255,255,.16)}
-.halves{display:grid;grid-template-columns:minmax(0,1fr)}
-@media (min-width:900px){.halves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.switch{position:relative;display:grid;grid-template-columns:1fr 1fr;width:216px;height:48px;padding:4px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.switch .pill{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:38px;border-radius:19px;background:var(--a);box-shadow:0 0 22px -2px var(--a);transition:transform .4s cubic-bezier(.3,.9,.3,1.1),background .4s,box-shadow .4s}
+body[data-world="fuel"] .switch .pill{transform:translateX(100%)}
+.switch button{position:relative;z-index:1;border:0;background:none;border-radius:19px;font-weight:600;font-size:14px;transition:color .3s}
+.switch button[aria-pressed="true"]{color:#14100A}
+@media (min-width:900px){.top{padding:22px 36px}}
 </style>
+<div class="aurora" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="f1"></i><i class="f2"></i></div>
+<div class="grain" aria-hidden="true"></div>
 <header class="top">
   <a class="mark" href="#top">Savior</a>
-  <nav class="jump" aria-label="Apps">
-    <a href="#fit">SaviorFit</a>
-    <a href="#fuel">SaviorFuel</a>
-  </nav>
+  <div class="switch" role="group" aria-label="Choose an app">
+    <span class="pill" aria-hidden="true"></span>
+    <button type="button" id="swFit" aria-pressed="true">SaviorFit</button>
+    <button type="button" id="swFuel" aria-pressed="false">SaviorFuel</button>
+  </div>
 </header>
 
-<main class="halves" id="top">
-
 <style>
-.half{padding:96px 20px 56px;display:flex;flex-direction:column;align-items:center;gap:28px}
-.copy{width:100%;max-width:440px;display:flex;flex-direction:column;gap:16px}
-.half h1,.half h2{font-family:var(--display);font-weight:700;font-size:clamp(56px,13vw,88px);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
-.lede{font-size:18px;max-width:34ch}
-.points{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-.points li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
-.points svg{flex:none;margin-top:3px}
-.btns{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.btn{min-height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;padding:0 24px;font-size:16px;font-weight:600;text-decoration:none;text-align:center}
-.btn.off{border:1px dashed currentColor;opacity:.9}
-.phone{width:264px;height:528px;border-radius:38px;border:8px solid #1d1d1d;overflow:hidden;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
-.note{font-size:13px;opacity:.75;text-align:center;margin-top:-12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.world{position:relative;z-index:2}
+.panel{--a:#E3B94D;position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"words" "stage" "steps" "ctas";justify-items:center;gap:26px;padding:92px 20px 44px;transition:opacity .5s,filter .5s}
+.panel[data-w="fuel"]{--a:#A6E36B}
+.words{grid-area:words;width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
+.h{margin:0;overflow:hidden;padding-bottom:.1em;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(64px,19vw,96px);line-height:.95;letter-spacing:.01em;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g1));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
+.panel[data-w="fit"] .h{--g1:#E3B94D;--g2:#FFF1BE}
+.panel[data-w="fuel"] .h{--g1:#A6E36B;--g2:#E6FFC8}
+@keyframes shimmer{from{background-position:0 0}to{background-position:-220% 0}}
+.lede{font-size:18px;color:#D2CDBD;max-width:34ch}
+.lede b{font-weight:600;color:var(--text)}
+.stage{grid-area:stage;position:relative;display:flex;justify-content:center;padding:10px 0 24px;touch-action:pan-y;perspective:1100px}
+.tilt{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
+.float{animation:float 6s ease-in-out infinite}
+.panel[data-w="fuel"] .float{animation-duration:7s;animation-delay:-2s}
+@keyframes float{0%,100%{transform:translateY(-6px)}50%{transform:translateY(8px)}}
+.phone{position:relative;width:var(--pw);height:var(--ph);border-radius:40px;padding:7px;background:linear-gradient(155deg,#4a4a4a,#151515 40%,#0b0b0b 60%,#3a3a3a);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 70px -24px rgba(0,0,0,.85),0 0 90px -10px var(--a);transition:box-shadow .7s}
+.stack{position:relative;width:100%;height:100%;border-radius:33px;overflow:hidden;background:#0C0A06}
+.stack[data-w="fuel"]{background:#08140D}
+.island{position:absolute;z-index:6;top:14px;left:50%;width:70px;height:20px;margin-left:-35px;border-radius:12px;background:#000}
+.glass{position:absolute;z-index:5;inset:7px;border-radius:33px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.13),rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.05))}
+.floor{position:absolute;left:50%;bottom:4px;width:62%;height:26px;margin-left:-31%;border-radius:50%;background:radial-gradient(closest-side,var(--a),transparent);opacity:.35;filter:blur(4px)}
+@keyframes pin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.panel.enter{animation:pin .6s cubic-bezier(.2,.9,.2,1)}
+/* phone: one app at a time, switched at the top */
+@media (max-width:1099px){
+  body[data-world="fit"] .panel[data-w="fuel"],body[data-world="fuel"] .panel[data-w="fit"]{display:none}
+}
+/* PC: both apps side by side */
+@media (min-width:1100px){
+  :root{--pw:250px;--ph:500px}
+  .world{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+  .panel{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"stage ." "stage words" "stage steps" "stage ctas" "stage .";grid-template-rows:1fr auto auto auto 1fr;justify-items:stretch;column-gap:40px;row-gap:22px;padding:96px 44px 48px}
+  .panel[data-w="fit"]{background:radial-gradient(70% 60% at 30% 45%,rgba(227,185,77,.11),transparent)}
+  .panel[data-w="fuel"]{background:radial-gradient(70% 60% at 70% 45%,rgba(166,227,107,.10),transparent);border-left:1px solid rgba(255,255,255,.07)}
+  .words{max-width:none}
+  .h{font-size:clamp(46px,4.6vw,78px);white-space:nowrap}
+  .lede{font-size:17px}
+  .stage{align-self:center}
+  .world:hover .panel:not(:hover){opacity:.72;filter:saturate(.7)}
+  .panel:hover .phone{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 70px -24px rgba(0,0,0,.85),0 0 130px -4px var(--a)}
+}
 </style>
-
-<!-- SaviorFit -->
-<section class="half" id="fit" style="background:var(--ink-gold);--a:var(--gold)">
-  <div class="copy">
-    <h1 style="color:var(--gold)">Train it.</h1>
-    <p class="lede" style="color:#D8D1BE"><b style="font-weight:600;color:var(--text)">SaviorFit</b> is the gym tracker that keeps lifting simple. Log a set in one tap and see what to lift next.</p>
-    <ul class="points" style="color:#D8D1BE">
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3B94D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Log sets, reps and weight fast</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3B94D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>See your progress and your muscles in 3D</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3B94D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Ask the coach about your own log</li>
-    </ul>
-    <div class="btns">
-      <a class="btn" style="background:var(--gold);color:#1A1405" href="https://play.google.com/store/apps/details?id=com.saviorfitlogger.app">Get it on Google Play</a>
-      <a class="btn" style="border:1px solid #4A3C16;color:var(--gold)" href="https://saviorfit.saviorfitlogger.com">Open the web app</a>
+<style>
+.scr{position:absolute;inset:0;padding:48px 14px 14px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(10px) scale(.98);pointer-events:none;transition:opacity .45s,transform .45s cubic-bezier(.2,.9,.2,1)}
+.scr.act{opacity:1;transform:none;pointer-events:auto}
+.cap{font-size:12px;color:var(--mut)}
+.ttl{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
+.scr[data-w="fit"]{--mut:#B9B09A;--card:#16120A;--line:#3A2F12;--row:#1E1910;--ac:#E3B94D;--acink:#1A1405}
+.scr[data-w="fuel"]{--mut:#9CB5A3;--card:#0E1D14;--line:#25402F;--row:#12261A;--ac:#A6E36B;--acink:#14210A}
+.num{font-variant-numeric:tabular-nums}
+.fcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:7px}
+.ex{font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase;color:var(--ac)}
+.set{display:flex;justify-content:space-between;font-size:13px;color:#D8D1BE;padding:7px 9px;background:var(--row);border-radius:10px;border:1px solid transparent;transition:background .3s,border-color .3s}
+.set .st{color:var(--ac)}
+.set.next{background:transparent;border-color:var(--ac);color:var(--text)}
+.set.next .st{color:var(--mut)}
+.pbtn{position:relative;height:42px;border:0;border-radius:21px;background:var(--ac);color:var(--acink);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:2px;overflow:hidden;transition:transform .15s}
+.pbtn.press{transform:scale(.94)}
+.pbtn .rest{position:absolute;inset:0;background:#2A2210;color:var(--ac);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.pbtn .rest i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--ac);transform-origin:left}
+.pbtn.resting .rest{opacity:1}
+.pbtn.resting .rest i{transform:scaleX(0);transition:transform 2.6s linear}
+.pr{position:absolute;right:10px;top:-11px;background:var(--ac);color:var(--acink);font-weight:700;font-size:11px;letter-spacing:.06em;padding:3px 9px;border-radius:12px;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
+.pr.on{transform:scale(1)}
+.mini{display:flex;justify-content:space-between;padding:12px;background:var(--card);border:1px solid #2A2310;border-radius:13px;font-size:13px;color:#D8D1BE}
+/* 3D muscles */
+.b3{position:relative;display:flex;justify-content:center;height:214px;perspective:520px}
+.b3 .fb{height:100%;animation:turn 7s ease-in-out infinite}
+.b3.ready{perspective:none}.b3.ready .fb{display:none}
+.b3 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;animation:fadein .8s ease both}
+.b3.grab canvas{cursor:grabbing}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes turn{0%,100%{transform:rotateY(-26deg)}50%{transform:rotateY(26deg)}}
+.glow{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+.mrow{display:flex;align-items:center;gap:8px;font-size:12px;color:#D8D1BE}
+.mrow span:first-child{width:64px}
+.mrow .tr{flex:1;height:7px;border-radius:4px;background:var(--row);overflow:hidden}
+.mrow .tr i{display:block;height:100%;width:0;border-radius:4px;background:var(--ac);transition:width 1.1s cubic-bezier(.2,.9,.2,1)}
+.scr.act .mrow .tr i{width:var(--v)}
+/* coach chat */
+.chat{display:flex;flex-direction:column;gap:9px;flex:1}
+.bub{max-width:88%;padding:9px 12px;border-radius:16px;font-size:13px;line-height:1.35}
+.bub:not(.show){display:none}
+.bub.show{animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+.bub.me{align-self:flex-end;background:var(--ac);color:var(--acink);border-bottom-right-radius:5px}
+.bub.ai{align-self:flex-start;background:var(--row);color:#E6E0CF;border-bottom-left-radius:5px}
+.bub.typ{align-self:flex-start;background:var(--row);display:none;gap:4px;padding:12px 14px}
+.bub.typ.show{display:flex}
+.bub.typ i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:dot 1s infinite}
+.bub.typ i:nth-child(2){animation-delay:.15s}.bub.typ i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.inp{padding:11px 14px;border-radius:20px;border:1px solid var(--line);font-size:13px;color:var(--mut)}
+/* scan */
+.cam{position:relative;flex:1;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#1d3a28,#07100a)}
+.cam svg{position:absolute;left:50%;top:50%;width:78%;margin:-39% 0 0 -39%}
+.scan{position:absolute;left:8%;right:8%;top:14%;height:3px;border-radius:2px;background:var(--ac);box-shadow:0 0 16px 3px var(--ac);animation:sweep 2.2s ease-in-out infinite alternate}
+@keyframes sweep{from{top:14%}to{top:84%}}
+.br{position:absolute;width:22px;height:22px;border:3px solid var(--ac);opacity:.9}
+.br.a{left:12px;top:12px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
+.br.b{right:12px;top:12px;border-left:0;border-bottom:0;border-radius:0 8px 0 0}
+.br.c{left:12px;bottom:12px;border-right:0;border-top:0;border-radius:0 0 0 8px}
+.br.d{right:12px;bottom:12px;border-left:0;border-top:0;border-radius:0 0 8px 0}
+.tag{position:absolute;left:50%;bottom:14%;transform:translateX(-50%) scale(0);white-space:nowrap;background:rgba(8,20,13,.9);border:1px solid var(--ac);color:var(--text);font-size:12px;font-weight:600;padding:6px 12px;border-radius:14px;transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
+.tag.on{transform:translateX(-50%) scale(1)}
+/* numbers */
+.ring{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;text-align:center;font-size:11px;color:var(--mut)}
+.macros div{background:var(--card);border-radius:12px;padding:8px 2px}
+.macros b{display:block;font-family:var(--display);font-weight:700;font-size:17px}
+.meal{font-family:inherit;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--card);border:1px solid #1D3324;border-radius:13px;font-size:13px;color:#C4D6C9;transition:background .3s,border-color .3s}
+.meal.empty{background:transparent;border:1px dashed #3C5E49;color:var(--ac)}
+/* reminder */
+.lock{text-align:center;padding-top:10px}
+.lock .t{font-family:var(--display);font-weight:500;font-size:54px;line-height:1}
+.lock .d{font-size:13px;color:var(--mut)}
+.notif{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);transform:translateY(-140px);opacity:0;transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .4s}
+.notif.in{transform:none;opacity:1}
+.notif .ic{flex:none;width:34px;height:34px;border-radius:9px;background:var(--ac);color:var(--acink);display:flex;align-items:center;justify-content:center}
+.notif.in .ic svg{animation:wig .8s .5s ease-in-out 2}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}75%{transform:rotate(16deg)}}
+.notif b{font-size:13px}.notif small{float:right;font-size:11px;color:var(--mut)}
+.notif p{font-size:13px;line-height:1.35;color:#E6EFE8;margin-top:2px}
+</style>
+<h1 class="sr">Savior: SaviorFit workout tracker and SaviorFuel food tracker</h1>
+<style>
+.steps{grid-area:steps;width:100%;max-width:440px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.chip{position:relative;text-align:left;border:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 12px 12px;min-height:76px;font-size:14px;font-weight:600;line-height:1.25;color:#BDB8A8;transition:background .3s,color .3s,transform .2s}
+.chip:active{transform:scale(.97)}
+.chip.on{background:rgba(255,255,255,.12);color:var(--text)}
+.chip .bar{position:absolute;left:12px;right:12px;top:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
+.chip .bar i{display:block;height:100%;width:0;background:var(--a);border-radius:2px}
+.chip.on .bar i{animation:fill 5.5s linear forwards}
+.panel[data-w="fuel"] .chip.on .bar i{animation-duration:6.2s}
+.steps.paused .chip.on .bar i{animation-play-state:paused}
+.chip span{display:block;margin-top:6px}
+@keyframes fill{from{width:0}to{width:100%}}
+.ctas{grid-area:ctas;width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px}
+.btn{position:relative;overflow:hidden;min-height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;padding:0 24px;font-size:16px;font-weight:600;text-decoration:none;text-align:center;transition:transform .15s,box-shadow .3s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--a);color:#14100A;box-shadow:0 10px 34px -10px var(--a)}
+.btn.main::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-80px}100%{left:120%}}
+.btn.ghost{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:var(--a)}
+.btn.off{border:1px dashed currentColor;color:#C4D6C9;opacity:.9}
+@media (min-width:1100px){.steps,.ctas{max-width:none}.chip{padding-top:16px}}
+</style>
+<main class="world" id="top">
+  <section class="panel" data-w="fit" aria-label="SaviorFit">
+    <div class="words">
+      <h2 class="h">Train it.</h2>
+      <p class="lede"><b>SaviorFit</b> is the gym tracker that keeps lifting simple. Log a set in one tap and see what to lift next.</p>
     </div>
-  </div>
+    <div class="stage">
+      <div class="tilt"><div class="float"><div class="phone">
+        <div class="island"></div><div class="glass"></div>
+        <div class="stack" data-w="fit">
+        <div class="scr" data-w="fit" data-i="0">
+          <div><div class="cap">Today</div><div class="ttl">Push day</div></div>
+          <div class="fcard">
+            <span class="pr" id="f1pr">NEW PR</span>
+            <div class="ex">Bench Press</div>
+            <div class="set"><span>Set 1</span><span>60 kg × 10</span><span class="st">Done</span></div>
+            <div class="set"><span>Set 2</span><span>70 kg × 8</span><span class="st">Done</span></div>
+            <div class="set next" id="f1s3"><span>Set 3</span><span>75 kg × 6</span><span class="st" id="f1st">Next</span></div>
+            <button type="button" class="pbtn" id="f1btn"><span id="f1lbl">Done set</span><span class="rest" aria-hidden="true">Rest 1:30<i></i></span></button>
+          </div>
+          <div class="mini"><span>Overhead Press</span><span style="color:#B9B09A">3 sets</span></div>
+          <div class="mini"><span>Triceps Pushdown</span><span style="color:#B9B09A">3 sets</span></div>
+        </div>
 
-  <div class="phone" style="background:#0C0A06;border-color:#1d1a12" role="img" aria-label="Sample SaviorFit screen: Bench Press with three sets">
-    <div style="padding:22px 16px;display:flex;flex-direction:column;gap:14px;height:100%">
-      <div>
-        <div style="font-size:12px;color:#B9B09A">Today</div>
-        <div style="font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.03em;text-transform:uppercase">Push day</div>
+        <div class="scr" data-w="fit" data-i="1">
+          <div><div class="cap">This week</div><div class="ttl">Your muscles</div></div>
+          <div class="b3" id="b3" aria-hidden="true">
+            <svg class="fb" viewBox="0 0 200 300" fill="none">
+              <g fill="#1E1910" stroke="#4A3C16" stroke-width="2">
+                <circle cx="100" cy="36" r="17"/>
+                <path d="M88 52h24l2 12c24 4 36 10 38 24l2 40c0 8-14 8-15 0l-3-30-6 52 4 62c1 12-14 14-16 2l-6-48-6 48c-2 12-17 10-16-2l4-62-6-52-3 30c-1 8-15 8-15 0l2-40c2-14 14-20 38-24z"/>
+              </g>
+              <g fill="#E3B94D"><ellipse class="glow" cx="84" cy="92" rx="18" ry="13"/><ellipse class="glow" cx="116" cy="92" rx="18" ry="13" style="animation-delay:.4s"/><circle class="glow" cx="64" cy="82" r="11" style="animation-delay:.8s"/><circle class="glow" cx="136" cy="82" r="11" style="animation-delay:1.2s"/><ellipse class="glow" cx="52" cy="116" rx="7" ry="17" style="animation-delay:.6s"/><ellipse class="glow" cx="148" cy="116" rx="7" ry="17" style="animation-delay:1s"/></g>
+            </svg>
+          </div>
+          <div class="mrow"><span>Chest</span><span class="tr"><i style="--v:82%"></i></span><span class="num">82%</span></div>
+          <div class="mrow"><span>Shoulders</span><span class="tr"><i style="--v:64%"></i></span><span class="num">64%</span></div>
+          <div class="mrow"><span>Arms</span><span class="tr"><i style="--v:71%"></i></span><span class="num">71%</span></div>
+        </div>
+
+        <div class="scr" data-w="fit" data-i="2">
+          <div><div class="cap">Coach</div><div class="ttl">Ask your log</div></div>
+          <div class="chat">
+            <div class="bub me" id="c1">Should I add weight on bench?</div>
+            <div class="bub typ" id="c2" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="bub ai" id="c3">You hit 75 kg × 6 clean today. Try 77.5 kg next week.</div>
+          </div>
+          <div class="inp">Ask about your log</div>
+        </div>
+
       </div>
-      <div style="background:#16120A;border:1px solid #3A2F12;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px">
-        <div style="font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)">Bench Press</div>
-        <div style="display:flex;justify-content:space-between;font-size:14px;color:#D8D1BE;padding:8px 10px;background:#1E1910;border-radius:10px"><span>Set 1</span><span>60 kg × 10</span><span style="color:var(--gold)">Done</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:14px;color:#D8D1BE;padding:8px 10px;background:#1E1910;border-radius:10px"><span>Set 2</span><span>70 kg × 8</span><span style="color:var(--gold)">Done</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 10px;border:1px solid var(--gold);border-radius:10px"><span>Set 3</span><span>75 kg × 6</span><span style="color:#B9B09A">Next</span></div>
-        <div style="height:44px;border-radius:22px;background:var(--gold);color:#1A1405;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:4px">Done set</div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#16120A;border:1px solid #2A2310;border-radius:14px;font-size:14px;color:#D8D1BE"><span>Overhead Press</span><span style="color:#B9B09A">3 sets</span></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#16120A;border:1px solid #2A2310;border-radius:14px;font-size:14px;color:#D8D1BE"><span>Triceps Pushdown</span><span style="color:#B9B09A">3 sets</span></div>
+      </div></div></div>
+      <i class="floor" aria-hidden="true"></i>
     </div>
-  </div>
-  <p class="note" style="color:#D8D1BE">Sample data</p>
-</section>
-
-<!-- SaviorFuel -->
-<section class="half" id="fuel" style="background:var(--ink-leaf);--a:var(--leaf)">
-  <div class="copy">
-    <h2 style="color:var(--leaf)">Fuel it.</h2>
-    <p class="lede" style="color:#C4D6C9"><b style="font-weight:600;color:var(--text)">SaviorFuel</b> is the food tracker that keeps eating simple. Log a meal and see what is left for today.</p>
-    <ul class="points" style="color:#C4D6C9">
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6E36B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Log meals by search, scan or a photo of your plate</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6E36B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Hit your daily calories and macros</li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6E36B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Get a reminder at meal time</li>
-    </ul>
-    <div class="btns">
-      <a class="btn" style="background:var(--leaf);color:#14210A" href="https://saviorfuel.saviorfitlogger.com">Open the web app</a>
-      <span class="btn off" style="color:#C4D6C9">Google Play: coming soon</span>
+    <div class="steps" aria-label="SaviorFit highlights">
+      <button type="button" class="chip"><i class="bar"><i></i></i><span>Log a set in one tap</span></button>
+      <button type="button" class="chip"><i class="bar"><i></i></i><span>See your muscles in 3D</span></button>
+      <button type="button" class="chip"><i class="bar"><i></i></i><span>Ask the coach</span></button>
     </div>
-  </div>
-
-  <div class="phone" style="background:#08140D;border-color:#14231A" role="img" aria-label="Sample SaviorFuel screen: 1,240 of 2,100 calories eaten, with breakfast and lunch logged">
-    <div style="padding:22px 16px;display:flex;flex-direction:column;gap:14px;height:100%">
-      <div>
-        <div style="font-size:12px;color:#9CB5A3">Today</div>
-        <div style="font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.03em;text-transform:uppercase">860 kcal left</div>
-      </div>
-      <div style="display:flex;align-items:center;gap:14px;background:#0E1D14;border:1px solid #25402F;border-radius:18px;padding:14px">
-        <svg width="96" height="96" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="56" fill="none" stroke="#1D3324" stroke-width="14"/><circle cx="70" cy="70" r="56" fill="none" stroke="#A6E36B" stroke-width="14" stroke-linecap="round" stroke-dasharray="207.6 351.9" transform="rotate(-90 70 70)"/></svg>
-        <div><div style="font-family:var(--display);font-weight:700;font-size:28px;line-height:1">1,240</div><div style="font-size:13px;color:#9CB5A3">of 2,100 kcal</div></div>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:12px;color:#9CB5A3">
-        <div style="background:#0E1D14;border-radius:12px;padding:10px 4px"><div style="font-family:var(--display);font-weight:700;font-size:18px;color:#F2C94C">82g</div>Protein</div>
-        <div style="background:#0E1D14;border-radius:12px;padding:10px 4px"><div style="font-family:var(--display);font-weight:700;font-size:18px;color:#6DB2FF">140g</div>Carbs</div>
-        <div style="background:#0E1D14;border-radius:12px;padding:10px 4px"><div style="font-family:var(--display);font-weight:700;font-size:18px;color:#FF7A7A">38g</div>Fat</div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0E1D14;border:1px solid #1D3324;border-radius:14px;font-size:14px;color:#C4D6C9"><span>Breakfast</span><span style="color:#9CB5A3">420 kcal</span></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0E1D14;border:1px solid #1D3324;border-radius:14px;font-size:14px;color:#C4D6C9"><span>Lunch</span><span style="color:#9CB5A3">820 kcal</span></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px dashed #3C5E49;border-radius:14px;font-size:14px;color:#A6E36B"><span>Dinner</span><span>Add meal</span></div>
+    <div class="ctas">
+      <a class="btn main" href="https://play.google.com/store/apps/details?id=com.saviorfitlogger.app">Get it on Google Play</a>
+      <a class="btn ghost" href="https://saviorfit.saviorfitlogger.com">Open the web app</a>
     </div>
-  </div>
-  <p class="note" style="color:#C4D6C9">Sample data</p>
-</section>
+  </section>
+  <section class="panel" data-w="fuel" aria-label="SaviorFuel">
+    <div class="words">
+      <h2 class="h">Fuel it.</h2>
+      <p class="lede"><b>SaviorFuel</b> is the food tracker that keeps eating simple. Log a meal and see what is left for today.</p>
+    </div>
+    <div class="stage">
+      <div class="tilt"><div class="float"><div class="phone">
+        <div class="island"></div><div class="glass"></div>
+        <div class="stack" data-w="fuel">
+        <div class="scr" data-w="fuel" data-i="0">
+          <div><div class="cap">Scan food</div><div class="ttl">Dinner</div></div>
+          <div class="cam" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="#e9e6df"/><circle cx="60" cy="60" r="44" fill="#f7f5f0"/><ellipse cx="48" cy="58" rx="22" ry="17" fill="#fffdf8"/><path d="M62 44c14-4 28 2 28 14s-12 18-26 14-16-24-2-28z" fill="#b9733a"/><circle cx="40" cy="84" r="7" fill="#7fbf4a"/><circle cx="53" cy="88" r="7" fill="#8fd05a"/><circle cx="85" cy="84" r="4" fill="#d94a3a"/></svg>
+            <i class="scan"></i><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i>
+            <span class="tag" id="u1tag">Chicken rice · 560 kcal</span>
+          </div>
+          <button type="button" class="pbtn" id="u1btn">Add to dinner</button>
+        </div>
 
+        <div class="scr" data-w="fuel" data-i="1">
+          <div><div class="cap">Today</div><div class="ttl num"><span id="left">860</span> kcal left</div></div>
+          <div class="ring">
+            <svg width="84" height="84" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="56" fill="none" stroke="#1D3324" stroke-width="14"/><circle id="arc" cx="70" cy="70" r="56" fill="none" stroke="#A6E36B" stroke-width="14" stroke-linecap="round" stroke-dasharray="207.8 351.9" transform="rotate(-90 70 70)"/></svg>
+            <div><div class="num" id="eaten" style="font-family:var(--display);font-weight:700;font-size:28px;line-height:1">1,240</div><div style="font-size:12px;color:var(--mut);white-space:nowrap">of 2,100 kcal</div></div>
+          </div>
+          <div class="macros">
+            <div><b class="num" id="mp" style="color:#F2C94C">82g</b>Protein</div>
+            <div><b class="num" id="mc" style="color:#6DB2FF">140g</b>Carbs</div>
+            <div><b class="num" id="mf" style="color:#FF7A7A">38g</b>Fat</div>
+          </div>
+          <div class="meal"><span>Breakfast</span><span style="color:var(--mut)">420 kcal</span></div>
+          <div class="meal"><span>Lunch</span><span style="color:var(--mut)">820 kcal</span></div>
+          <button type="button" class="meal empty" id="dinner" style="width:100%;text-align:left"><span>Dinner</span><span id="dval">Add meal</span></button>
+        </div>
+
+        <div class="scr" data-w="fuel" data-i="2">
+          <div class="lock"><div class="t">7:00</div><div class="d">Wednesday</div></div>
+          <div class="notif" id="u3n">
+            <span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 004 0"/></svg></span>
+            <div style="flex:1"><b>SaviorFuel</b><small>now</small><p>Dinner time. 560 kcal left, 38 g protein to go.</p></div>
+          </div>
+        </div>
+
+      </div>
+      </div></div></div>
+      <i class="floor" aria-hidden="true"></i>
+    </div>
+    <div class="steps" aria-label="SaviorFuel highlights">
+      <button type="button" class="chip"><i class="bar"><i></i></i><span>Scan your plate</span></button>
+      <button type="button" class="chip"><i class="bar"><i></i></i><span>Hit your numbers</span></button>
+      <button type="button" class="chip"><i class="bar"><i></i></i><span>Get a meal reminder</span></button>
+    </div>
+    <div class="ctas">
+      <a class="btn main" href="https://saviorfuel.saviorfitlogger.com">Open the web app</a>
+      <span class="btn off">Google Play: coming soon</span>
+    </div>
+  </section>
 </main>
 
 <style>
-.foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;padding:28px 20px 36px;background:#050806;font-size:14px;color:#B7BFB9}
+.marq{position:relative;z-index:2;overflow:hidden;white-space:nowrap;padding:18px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.marq .tr{display:inline-block;animation:slide 30s linear infinite}
+.marq span{display:inline-block;font-family:var(--display);font-weight:700;font-size:52px;line-height:1;letter-spacing:.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28);padding-right:28px}
+.marq b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:28px;vertical-align:middle;background:var(--gold)}
+.marq b.l{background:var(--leaf)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.foot{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;padding:28px 20px 36px;font-size:14px;color:#B7BFB9}
 .foot a{min-height:44px;display:flex;align-items:center}
 </style>
+<div class="marq" aria-hidden="true"><div class="tr">
+  <span>Train it</span><b></b><span>Fuel it</span><b class="l"></b><span>Train it</span><b></b><span>Fuel it</span><b class="l"></b><span>Train it</span><b></b><span>Fuel it</span><b class="l"></b><span>Train it</span><b></b><span>Fuel it</span><b class="l"></b>
+</div></div>
 <footer class="foot">
   <a href="privacy.html">Privacy</a>
   <a href="terms.html">Terms</a>
@@ -155,5 +370,122 @@ a{color:inherit}
   <span style="min-height:44px;display:flex;align-items:center">© 2026 Savior</span>
 </footer>
 
+<script>
+(function(){
+  var body=document.body, $=function(i){return document.getElementById(i)};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wide=matchMedia('(min-width:1100px)');
+  function fmt(n){return Math.round(n).toLocaleString('en-US')}
+
+  /* One controller per app: it owns the phone screens, the three steps and their timers. */
+  function Panel(el,enter){
+    var stage=el.querySelector('.stage'), tilt=el.querySelector('.tilt'), steps=el.querySelector('.steps');
+    var screens=[].slice.call(el.querySelectorAll('.scr')), chips=[].slice.call(el.querySelectorAll('.chip'));
+    var run=0, timers=[], step=0, me={};
+    me.T=function(ms,fn){var r=run;timers.push(setTimeout(function(){if(r===run)fn()},ms))};
+    me.tween=function(from,to,ms,fn){
+      var r=run; if(reduce){fn(to);return}
+      var t0=performance.now();
+      (function s(t){ if(r!==run)return; var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3); fn(from+(to-from)*e); if(k<1)requestAnimationFrame(s) })(t0);
+    };
+    me.show=function(i){
+      run++; timers.forEach(clearTimeout); timers=[]; step=i;
+      screens.forEach(function(s){s.classList.toggle('act',+s.dataset.i===i)});
+      chips.forEach(function(c,k){c.classList.remove('on');c.setAttribute('aria-pressed',k===i)});
+      void stage.offsetWidth;
+      chips[i].classList.add('on');
+      enter[i](me);
+    };
+    me.stop=function(){run++;timers.forEach(clearTimeout);timers=[];chips.forEach(function(c){c.classList.remove('on')})};
+    me.restart=function(){el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');setTimeout(function(){el.classList.remove('enter')},700);me.show(0)};
+    chips.forEach(function(c,i){c.addEventListener('click',function(){me.show(i)})});
+    /* Story steps advance by themselves when the bar fills. */
+    el.addEventListener('animationend',function(e){ if(e.animationName==='fill') me.show((step+1)%3) });
+    /* Tilt: the phone leans toward the pointer or your finger. */
+    function lean(x,y){
+      var r=stage.getBoundingClientRect();
+      var nx=Math.max(-1,Math.min(1,(x-(r.left+r.width/2))/(r.width/2)));
+      var ny=Math.max(-1,Math.min(1,(y-(r.top+r.height/2))/(r.height/2)));
+      tilt.style.setProperty('--ry',(nx*14).toFixed(1)+'deg'); tilt.style.setProperty('--rx',(-ny*10).toFixed(1)+'deg');
+    }
+    function flat(){tilt.style.setProperty('--ry','0deg');tilt.style.setProperty('--rx','0deg')}
+    if(!reduce){
+      window.addEventListener('pointermove',function(e){ if(e.pointerType==='mouse') lean(e.clientX,e.clientY) });
+      stage.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') lean(e.clientX,e.clientY) });
+      stage.addEventListener('pointerup',flat); stage.addEventListener('pointercancel',flat); stage.addEventListener('pointerleave',flat);
+    }
+    /* Pause the story timer while the phone is off screen. */
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){es.forEach(function(e){steps.classList.toggle('paused',!e.isIntersecting)})},{threshold:.2}).observe(stage);
+    }
+    me.el=el; return me;
+  }
+
+  /* SaviorFit: tick the set / coach chat */
+  function f1(p){
+    var s3=$('f1s3'),st=$('f1st'),b=$('f1btn'),l=$('f1lbl'),pr=$('f1pr');
+    s3.classList.add('next'); st.textContent='Next'; b.classList.remove('resting'); l.style.opacity=1; pr.classList.remove('on');
+    function tick(){ if(!s3.classList.contains('next'))return; b.classList.add('press');
+      setTimeout(function(){b.classList.remove('press');s3.classList.remove('next');st.textContent='Done';pr.classList.add('on');b.classList.add('resting');l.style.opacity=0},150) }
+    b.onclick=tick; p.T(1400,tick);
+  }
+  function f3(p){
+    var c1=$('c1'),c2=$('c2'),c3=$('c3');
+    [c1,c2,c3].forEach(function(e){e.classList.remove('show')});
+    p.T(350,function(){c1.classList.add('show')});
+    p.T(1300,function(){c2.classList.add('show')});
+    p.T(3000,function(){c2.classList.remove('show');c3.classList.add('show')});
+  }
+  /* SaviorFuel: scan, numbers, reminder */
+  function u1(p){
+    var tag=$('u1tag'),b=$('u1btn');
+    tag.classList.remove('on'); b.textContent='Add to dinner'; b.classList.remove('press');
+    function add(){ b.classList.add('press'); setTimeout(function(){b.classList.remove('press');b.textContent='Added to dinner'},150) }
+    b.onclick=function(){tag.classList.add('on');add()};
+    p.T(1700,function(){tag.classList.add('on')}); p.T(3400,add);
+  }
+  var C=351.86,S={k:1240,p:82,c:140,f:38},E={k:1800,p:118,c:190,f:52},added=false;
+  function paint(k,p,c,f){
+    $('arc').setAttribute('stroke-dasharray',(k/2100*C).toFixed(1)+' '+C);
+    $('left').textContent=fmt(2100-k); $('eaten').textContent=fmt(k);
+    $('mp').textContent=Math.round(p)+'g'; $('mc').textContent=Math.round(c)+'g'; $('mf').textContent=Math.round(f)+'g';
+  }
+  function u2(p){
+    var d=$('dinner'); added=false; paint(S.k,S.p,S.c,S.f);
+    d.classList.add('empty'); $('dval').textContent='Add meal'; $('dval').style.color='';
+    function add(){ if(added)return; added=true; d.classList.remove('empty'); $('dval').textContent='560 kcal'; $('dval').style.color='var(--mut)';
+      p.tween(0,1,1200,function(t){paint(S.k+(E.k-S.k)*t,S.p+(E.p-S.p)*t,S.c+(E.c-S.c)*t,S.f+(E.f-S.f)*t)}) }
+    d.onclick=add; p.T(1300,add);
+  }
+  function u3(p){
+    var n=$('u3n'); n.classList.remove('in');
+    n.onclick=function(){n.classList.remove('in');void n.offsetWidth;setTimeout(function(){n.classList.add('in')},60)};
+    p.T(500,function(){n.classList.add('in')});
+  }
+  var fit=Panel(document.querySelector('.panel[data-w="fit"]'),[f1,function(){},f3]);
+  var fuel=Panel(document.querySelector('.panel[data-w="fuel"]'),[u1,u2,u3]);
+
+  /* Phone: a switch picks the app. PC: both run side by side. */
+  var swFit=$('swFit'), swFuel=$('swFuel');
+  function layout(first){
+    if(wide.matches){ fit.show(0); fuel.show(0); return }
+    var w=body.dataset.world;
+    (w==='fit'?fuel:fit).stop();
+    (w==='fit'?fit:fuel).show(0);
+  }
+  function pick(w){
+    if(body.dataset.world===w) return;
+    body.dataset.world=w;
+    swFit.setAttribute('aria-pressed',w==='fit'); swFuel.setAttribute('aria-pressed',w==='fuel');
+    var on=w==='fit'?fit:fuel, off=w==='fit'?fuel:fit;
+    off.stop(); on.restart();
+  }
+  swFit.addEventListener('click',function(){pick('fit')});
+  swFuel.addEventListener('click',function(){pick('fuel')});
+  if(wide.addEventListener) wide.addEventListener('change',function(){layout()});
+  layout(true);
+})();
+</script>
+<script src="body3d.js"></script>
 </body>
 </html>
