@@ -5,6 +5,7 @@
   var host = document.getElementById('b3');
   if (!host) return;
   var scr = host.closest('.scr');
+  var coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var NAMES = ['Chest', 'Back', 'Shoulders', 'Traps', 'Biceps', 'Triceps', 'Forearms', 'Abs', 'Quads', 'Hamstrings', 'Glutes', 'Calves'];
@@ -54,7 +55,7 @@
 
   function build() {
     var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.setClearColor(0x000000, 0);
     var scene = new THREE.Scene();
@@ -169,6 +170,7 @@
   function frame(now) {
     st.raf = 0;
     if (!st.on) return;
+    if (coarse && st.last && now - st.last < 30) { st.raf = requestAnimationFrame(frame); return; }   // phones: about 30 fps
     var dt = Math.min(0.05, (now - (st.last || now)) / 1000); st.last = now;
     if (!st.drag) {
       var auto = reduce ? 0 : 0.55;

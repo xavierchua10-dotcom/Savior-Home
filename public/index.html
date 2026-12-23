@@ -21,7 +21,7 @@
 /* Layout idea: one glowing phone is the whole show. A world switch recolours the page, and story steps play on the phone. */
 :root{--gold:#E3B94D;--leaf:#A6E36B;--text:#F1EEE6;--display:'Oswald','Arial Narrow',sans-serif;--body:'Figtree',system-ui,sans-serif;--a:#E3B94D;--ink:#0C0A06;--pw:252px;--ph:504px}
 *{box-sizing:border-box}
-html{color-scheme:dark}
+html{color-scheme:dark;background:#0A0B08}
 body{margin:0;background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:hidden;transition:background .7s}
 body[data-world="fuel"]{--a:#A6E36B;--ink:#08140D}
 h1,p{margin:0}
@@ -38,13 +38,16 @@ body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 <body data-world="fit">
 
 <style>
-.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora{position:fixed;top:0;left:0;right:0;bottom:-240px;z-index:0;pointer-events:none;overflow:hidden}
 .aurora i{position:absolute;border-radius:50%;transition:opacity .9s;will-change:transform}
 .aurora .g1{width:90vmax;height:90vmax;right:-40vmax;top:-45vmax;background:radial-gradient(closest-side,rgba(227,185,77,.36),transparent);animation:drift 17s ease-in-out infinite alternate}
 .aurora .g2{width:70vmax;height:70vmax;left:-35vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(255,140,60,.18),transparent);animation:drift 21s ease-in-out infinite alternate-reverse}
 .aurora .f1{width:90vmax;height:90vmax;right:-40vmax;top:-45vmax;background:radial-gradient(closest-side,rgba(166,227,107,.30),transparent);animation:drift 19s ease-in-out infinite alternate}
 .aurora .f2{width:70vmax;height:70vmax;left:-35vmax;bottom:-30vmax;background:radial-gradient(closest-side,rgba(60,200,170,.18),transparent);animation:drift 23s ease-in-out infinite alternate-reverse}
 @media (max-width:1099px){
+.aurora i{animation:none!important;will-change:auto}
+.grain{display:none}
+.h{animation:none!important}
 body[data-world="fit"] .aurora .f1,body[data-world="fit"] .aurora .f2{opacity:0}
 body[data-world="fuel"] .aurora .g1,body[data-world="fuel"] .aurora .g2{opacity:0}
 }
@@ -56,7 +59,7 @@ body[data-world="fuel"] .aurora .g1,body[data-world="fuel"] .aurora .g2{opacity:
 .top .switch{display:none}
 body,body[data-world="fuel"]{--ink:#0A0B08}
 }
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain{position:fixed;top:0;left:0;right:0;bottom:-240px;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-6vmax,5vmax,0) scale(1.12)}}
 .top{position:absolute;z-index:5;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px}
 .mark{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
@@ -212,18 +215,18 @@ body[data-world="fuel"] .switch .pill{transform:translateX(100%)}
 .chip:active{transform:scale(.97)}
 .chip.on{background:rgba(255,255,255,.12);color:var(--text)}
 .chip .bar{position:absolute;left:12px;right:12px;top:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
-.chip .bar i{display:block;height:100%;width:0;background:var(--a);border-radius:2px}
+.chip .bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--a);border-radius:2px}
 .chip.on .bar i{animation:fill 5.5s linear forwards}
 .panel[data-w="fuel"] .chip.on .bar i{animation-duration:6.2s}
 .steps.paused .chip.on .bar i{animation-play-state:paused}
 .chip span{display:block;margin-top:6px}
-@keyframes fill{from{width:0}to{width:100%}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .ctas{grid-area:ctas;width:100%;max-width:440px;display:flex;flex-direction:column;gap:10px}
 .btn{position:relative;overflow:hidden;min-height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;padding:0 24px;font-size:16px;font-weight:600;text-decoration:none;text-align:center;transition:transform .15s,box-shadow .3s}
 .btn:active{transform:scale(.97)}
 .btn.main{background:var(--a);color:#14100A;box-shadow:0 10px 34px -10px var(--a)}
-.btn.main::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
-@keyframes shine{0%,60%{left:-80px}100%{left:120%}}
+.btn.main::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;will-change:transform;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,60%{transform:translateX(0) skewX(-20deg)}100%{transform:translateX(700px) skewX(-20deg)}}
 .btn.ghost{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:var(--a)}
 .btn.off{border:1px dashed currentColor;color:#C4D6C9;opacity:.9}
 @media (min-width:1100px){.steps,.ctas{max-width:none}.chip{padding-top:16px}}
@@ -353,7 +356,7 @@ body[data-world="fuel"] .switch .pill{transform:translateX(100%)}
 
 <style>
 .marq{position:relative;z-index:2;overflow:hidden;white-space:nowrap;padding:18px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
-.marq .tr{display:inline-block;animation:slide 30s linear infinite}
+.marq .tr{display:inline-block;will-change:transform;animation:slide 30s linear infinite}
 .marq span{display:inline-block;font-family:var(--display);font-weight:700;font-size:52px;line-height:1;letter-spacing:.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.28);padding-right:28px}
 .marq b{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:28px;vertical-align:middle;background:var(--gold)}
 .marq b.l{background:var(--leaf)}
