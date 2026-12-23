@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaviorFit and SaviorFuel: gym and food tracking apps</title>
+<meta name="description" content="SaviorFit is a gym workout tracker. SaviorFuel is a food and calorie tracker. Two simple apps by Savior, free to start.">
+<link rel="canonical" href="https://saviorfitlogger.com/">
+<meta name="theme-color" content="#0C0A06">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SaviorFit and SaviorFuel">
+<meta property="og:description" content="Train it. Fuel it. A gym tracker and a food tracker, free to start.">
+<meta property="og:url" content="https://saviorfitlogger.com/">
+<meta property="og:image" content="https://saviorfitlogger.com/icons/og-image.jpg">
+<link rel="icon" href="icons/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one page cut in two worlds. Black and gold for lifting, deep green for eating. They stack on a phone and sit side by side on a wide screen. */
+:root{--gold:#E3B94D;--ink-gold:#0C0A06;--leaf:#A6E36B;--ink-leaf:#08140D;--text:#F1EEE6;--display:'Oswald','Arial Narrow',sans-serif;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--ink-gold);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.5}
+h1,h2,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:absolute;z-index:2;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px}
+.mark{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.jump{display:flex;gap:6px}
+.jump a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:22px;font-size:14px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.08)}
+.jump a:hover{background:rgba(255,255,255,.16)}
+.halves{display:grid;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.halves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="top">
+  <a class="mark" href="#top">Savior</a>
+  <nav class="jump" aria-label="Apps">
+    <a href="#fit">SaviorFit</a>
+    <a href="#fuel">SaviorFuel</a>
+  </nav>
+</header>
+
+<main class="halves" id="top">
+
+<style>
+.half{padding:96px 20px 56px;display:flex;flex-direction:column;align-items:center;gap:28px}
+.copy{width:100%;max-width:440px;display:flex;flex-direction:column;gap:16px}
+.half h1,.half h2{font-family:var(--display);font-weight:700;font-size:clamp(56px,13vw,88px);line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+.lede{font-size:18px;max-width:34ch}
+.points{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.points li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.points svg{flex:none;margin-top:3px}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.btn{min-height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;padding:0 24px;font-size:16px;font-weight:600;text-decoration:none;text-align:center}
+.btn.off{border:1px dashed currentColor;opacity:.9}
+.phone{width:264px;height:528px;border-radius:38px;border:8px solid #1d1d1d;overflow:hidden;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.note{font-size:13px;opacity:.75;text-align:center;margin-top:-12px}
+</style>
+
+<!-- SaviorFit -->
+<section class="half" id="fit" style="background:var(--ink-gold);--a:var(--gold)">
+  <div class="copy">
+    <h1 style="color:var(--gold)">Train it.</h1>
+    <p class="lede" style="color:#D8D1BE"><b style="font-weight:600;color:var(--text)">SaviorFit</b> is the gym tracker that keeps lifting simple. Log a set in one tap and see what to lift next.</p>
+    <ul class="points" style="color:#D8D1BE">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3B94D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Log sets, reps and weight fast</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3B94D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>See your progress and your muscles in 3D</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E3B94D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Ask the coach about your own log</li>
+    </ul>
+    <div class="btns">
+      <a class="btn" style="background:var(--gold);color:#1A1405" href="https://play.google.com/store/apps/details?id=com.saviorfitlogger.app">Get it on Google Play</a>
+      <a class="btn" style="border:1px solid #4A3C16;color:var(--gold)" href="https://saviorfit.saviorfitlogger.com">Open the web app</a>
+    </div>
+  </div>
+
+  <div class="phone" style="background:#0C0A06;border-color:#1d1a12" role="img" aria-label="Sample SaviorFit screen: Bench Press with three sets">
+    <div style="padding:22px 16px;display:flex;flex-direction:column;gap:14px;height:100%">
+      <div>
+        <div style="font-size:12px;color:#B9B09A">Today</div>
+        <div style="font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.03em;text-transform:uppercase">Push day</div>
+      </div>
+      <div style="background:#16120A;border:1px solid #3A2F12;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px">
+        <div style="font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)">Bench Press</div>
+        <div style="display:flex;justify-content:space-between;font-size:14px;color:#D8D1BE;padding:8px 10px;background:#1E1910;border-radius:10px"><span>Set 1</span><span>60 kg × 10</span><span style="color:var(--gold)">Done</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:14px;color:#D8D1BE;padding:8px 10px;background:#1E1910;border-radius:10px"><span>Set 2</span><span>70 kg × 8</span><span style="color:var(--gold)">Done</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 10px;border:1px solid var(--gold);border-radius:10px"><span>Set 3</span><span>75 kg × 6</span><span style="color:#B9B09A">Next</span></div>
+        <div style="height:44px;border-radius:22px;background:var(--gold);color:#1A1405;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:4px">Done set</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#16120A;border:1px solid #2A2310;border-radius:14px;font-size:14px;color:#D8D1BE"><span>Overhead Press</span><span style="color:#B9B09A">3 sets</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px;background:#16120A;border:1px solid #2A2310;border-radius:14px;font-size:14px;color:#D8D1BE"><span>Triceps Pushdown</span><span style="color:#B9B09A">3 sets</span></div>
+    </div>
+  </div>
+  <p class="note" style="color:#D8D1BE">Sample data</p>
+</section>
+
+<!-- SaviorFuel -->
+<section class="half" id="fuel" style="background:var(--ink-leaf);--a:var(--leaf)">
+  <div class="copy">
+    <h2 style="color:var(--leaf)">Fuel it.</h2>
+    <p class="lede" style="color:#C4D6C9"><b style="font-weight:600;color:var(--text)">SaviorFuel</b> is the food tracker that keeps eating simple. Log a meal and see what is left for today.</p>
+    <ul class="points" style="color:#C4D6C9">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6E36B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Log meals by search, scan or a photo of your plate</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6E36B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Hit your daily calories and macros</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A6E36B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Get a reminder at meal time</li>
+    </ul>
+    <div class="btns">
+      <a class="btn" style="background:var(--leaf);color:#14210A" href="https://saviorfuel.saviorfitlogger.com">Open the web app</a>
+      <span class="btn off" style="color:#C4D6C9">Google Play: coming soon</span>
+    </div>
+  </div>
+
+  <div class="phone" style="background:#08140D;border-color:#14231A" role="img" aria-label="Sample SaviorFuel screen: 1,240 of 2,100 calories eaten, with breakfast and lunch logged">
+    <div style="padding:22px 16px;display:flex;flex-direction:column;gap:14px;height:100%">
+      <div>
+        <div style="font-size:12px;color:#9CB5A3">Today</div>
+        <div style="font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:.03em;text-transform:uppercase">860 kcal left</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;background:#0E1D14;border:1px solid #25402F;border-radius:18px;padding:14px">
+        <svg width="96" height="96" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="56" fill="none" stroke="#1D3324" stroke-width="14"/><circle cx="70" cy="70" r="56" fill="none" stroke="#A6E36B" stroke-width="14" stroke-linecap="round" stroke-dasharray="207.6 351.9" transform="rotate(-90 70 70)"/></svg>
+        <div><div style="font-family:var(--display);font-weight:700;font-size:28px;line-height:1">1,240</div><div style="font-size:13px;color:#9CB5A3">of 2,100 kcal</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:12px;color:#9CB5A3">
+        <div style="background:#0E1D14;border-radius:12px;padding:10px 4px"><div style="font-family:var(--display);font-weight:700;font-size:18px;color:#F2C94C">82g</div>Protein</div>
+        <div style="background:#0E1D14;border-radius:12px;padding:10px 4px"><div style="font-family:var(--display);font-weight:700;font-size:18px;color:#6DB2FF">140g</div>Carbs</div>
+        <div style="background:#0E1D14;border-radius:12px;padding:10px 4px"><div style="font-family:var(--display);font-weight:700;font-size:18px;color:#FF7A7A">38g</div>Fat</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0E1D14;border:1px solid #1D3324;border-radius:14px;font-size:14px;color:#C4D6C9"><span>Breakfast</span><span style="color:#9CB5A3">420 kcal</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0E1D14;border:1px solid #1D3324;border-radius:14px;font-size:14px;color:#C4D6C9"><span>Lunch</span><span style="color:#9CB5A3">820 kcal</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px dashed #3C5E49;border-radius:14px;font-size:14px;color:#A6E36B"><span>Dinner</span><span>Add meal</span></div>
+    </div>
+  </div>
+  <p class="note" style="color:#C4D6C9">Sample data</p>
+</section>
+
+</main>
+
+<style>
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;padding:28px 20px 36px;background:#050806;font-size:14px;color:#B7BFB9}
+.foot a{min-height:44px;display:flex;align-items:center}
+</style>
+<footer class="foot">
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+  <a href="https://www.instagram.com/saviorfitlogger.app/">Instagram</a>
+  <span style="min-height:44px;display:flex;align-items:center">© 2026 Savior</span>
+</footer>
+
+</body>
+</html>
