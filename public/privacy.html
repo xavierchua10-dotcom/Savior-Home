@@ -47,14 +47,14 @@
 <div class="wrap">
   <a class="back" href="index.html">&larr; Back to Savior</a>
   <h1>Privacy <span>Policy</span></h1>
-  <p class="updated">Last updated: October 2026</p>
+  <p class="updated">Last updated: December 2026</p>
 
   <div class="notice">
     Plain-language summary from the app's independent developer, not a law firm — written to actually be readable rather than as dense legal boilerplate.
   </div>
 
   <h2>1. What we collect</h2>
-  <p>If you use Guest mode, nothing leaves your device — no account, no data collection. If you create an account, we store:</p>
+  <p>If you use Guest mode, nothing leaves your device — no account, no data collection (except location if you use the maps, see below). If you create an account, we store:</p>
   <ul>
     <li>Your email address (for login). If you sign in with Google, Firebase receives the basic profile Google shares (your email, and your name and photo if Google provides them); the app only uses your email.</li>
     <li>Your workout data — sessions, sets, routines, bodyweight, training goals, and app preferences — so it syncs across your devices</li>
@@ -64,11 +64,17 @@
     <li>Ratings and feedback you choose to submit, which are sent to the developer along with your account email</li>
   </ul>
 
+  <p><strong>Location (optional, Android app).</strong> If you allow it, SaviorFit uses your phone's location while you use the app to find gyms near you, show routes, and recognise when you are at a saved gym.</p>
+  <p>Your saved gyms and gym visits are stored on your phone. We do not store your location on our servers.</p>
+  <p>To show maps, search for gyms and get directions, your location and search words are sent to Google (Google Maps Platform). <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies.</p>
+  <p>You can turn location off any time in your phone settings. The rest of the app still works. Deleting your account in the app also removes saved gym data from that phone.</p>
+
   <h2>2. Who we share it with</h2>
   <p>We don't sell your data or share it with advertisers, and we don't run analytics or advertising trackers in the app. A few services help run the app under the hood:</p>
   <table>
     <tr><th>Service</th><th>What it handles</th></tr>
     <tr><td>Firebase (Google)</td><td>Account login, storing/syncing your workout data, and running backend functions for payments and notifications</td></tr>
+    <tr><td>Google Maps Platform</td><td>Maps, gym search and directions in the Android app. Receives your location and search words when you use these.</td></tr>
     <tr><td>Google Play Billing</td><td>Payment processing for purchases made in the Android app — we verify your subscription status with Google but never see or store your card details</td></tr>
     <tr><td>Resend</td><td>Delivers transactional emails (verification, trial started, receipt) and any rating or feedback you send us</td></tr>
     <tr><td>Public CDNs (Google Fonts, cdnjs, jsDelivr)</td><td>The app loads its fonts and a few code libraries from these public services, which can see your IP address the same way any website you visit does. They don't receive your workout data.</td></tr>
