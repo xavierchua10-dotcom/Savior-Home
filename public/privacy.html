@@ -47,20 +47,21 @@
 <div class="wrap">
   <a class="back" href="index.html">&larr; Back to Savior</a>
   <h1>Privacy <span>Policy</span></h1>
-  <p class="updated">Last updated: December 2026</p>
+  <p class="updated">Last updated: January 2027</p>
 
   <div class="notice">
     Plain-language summary from the app's independent developer, not a law firm — written to actually be readable rather than as dense legal boilerplate.
   </div>
 
   <h2>1. What we collect</h2>
-  <p>If you use Guest mode, nothing leaves your device — no account, no data collection (except location if you use the maps, see below). If you create an account, we store:</p>
+  <p><strong>Guest mode on the website:</strong> your workouts stay in your browser. <strong>Guest mode in the Android app:</strong> we make an anonymous account for you, with a random ID and no name or email, and save your workouts to it. If you create an account, we store:</p>
   <ul>
     <li>Your email address (for login). If you sign in with Google, Firebase receives the basic profile Google shares (your email, and your name and photo if Google provides them); the app only uses your email.</li>
     <li>Your workout data — sessions, sets, routines, bodyweight, training goals, and app preferences — so it syncs across your devices</li>
     <li>Basic subscription status (Pro/trial/free) and a purchase reference, managed through Google Play Billing (Android app), so we can confirm your plan</li>
     <li>A notification token for your device, only if you turn notifications on</li>
-    <li>Coming soon: an in-app AI assistant (a Pro feature). It isn't available yet, and nothing is sent anywhere for it today. Once it launches, if you use it, the messages you type to it and a little context so it can answer will be processed (see section 2)</li>
+    <li>A random account ID, when you last opened the app, and notes you write on your workouts</li>
+    <li>If you use the AI features: the messages you type, photos you choose to send, and training details needed to answer (see &ldquo;AI features&rdquo; below)</li>
     <li>Ratings and feedback you choose to submit, which are sent to the developer along with your account email</li>
   </ul>
 
@@ -69,16 +70,21 @@
   <p>To show maps, search for gyms and get directions, your location and search words are sent to Google (Google Maps Platform). <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies.</p>
   <p>You can turn location off any time in your phone settings. The rest of the app still works. Deleting your account in the app also removes saved gym data from that phone.</p>
 
+  <p><strong>AI features.</strong> The chat assistant, reading workout notes from a photo, the workout recap and the weekly review are run by Google's Gemini service. When you use the chat, we send your message, your recent messages, the exercises in your current workout and a summary of your training. When you send a photo, we send that photo and any note you typed with it. The recap and weekly review use your workout numbers. For Pro members, the weekly review can be made automatically each week. We don't save your photos on our servers.</p>
+  <p><strong>Voice.</strong> In the Android app, your phone's own voice typing turns speech into text, and we only receive the text. On the website, if you are a Pro member, a short recording is sent to our server and to Google Gemini to be written down. We don't save the recording.</p>
+  <p><strong>Steps (optional, Android app).</strong> If you turn on step counting, your steps are counted and kept on your phone. We don't send them to our servers.</p>
+  <p><strong>Google Maps.</strong> When you open a map, Google's map software also sends Google some technical information, such as your IP address, phone model, an ID for the map, how you move the map, and crash reports.</p>
+
   <h2>2. Who we share it with</h2>
   <p>We don't sell your data or share it with advertisers, and we don't run analytics or advertising trackers in the app. A few services help run the app under the hood:</p>
   <table>
     <tr><th>Service</th><th>What it handles</th></tr>
     <tr><td>Firebase (Google)</td><td>Account login, storing/syncing your workout data, and running backend functions for payments and notifications</td></tr>
-    <tr><td>Google Maps Platform</td><td>Maps, gym search and directions in the Android app. Receives your location and search words when you use these.</td></tr>
+    <tr><td>Google Maps Platform</td><td>Maps, gym search and directions in the Android app. Receives your location, search words and technical information about your device when you use these.</td></tr>
     <tr><td>Google Play Billing</td><td>Payment processing for purchases made in the Android app — we verify your subscription status with Google but never see or store your card details</td></tr>
     <tr><td>Resend</td><td>Delivers transactional emails (verification, trial started, receipt) and any rating or feedback you send us</td></tr>
     <tr><td>Public CDNs (Google Fonts, cdnjs, jsDelivr)</td><td>The app loads its fonts and a few code libraries from these public services, which can see your IP address the same way any website you visit does. They don't receive your workout data.</td></tr>
-    <tr><td>Google Gemini (AI assistant &mdash; coming soon)</td><td>Not in use yet. Once the AI assistant launches, if you use it, the message you type is sent to Google's Gemini service to work out what you're asking for. To answer, it's also given limited context: which tab you have open, your unit setting, the exercises logged in your current session, your last few messages with the assistant, and any notes you've asked it to remember. It is only available to signed-in Pro and trial accounts. How Google handles that data is covered by Google's own terms.</td></tr>
+    <tr><td>Google Gemini</td><td>Runs the AI features described above. Receives your chat messages, the photos you choose to send, voice recordings on the website, and the training details needed to answer. How Google handles that data is covered by Google's own terms.</td></tr>
   </table>
 
   <h2>3. Push notifications and sharing</h2>
@@ -89,9 +95,11 @@
   <p>From Settings, at any time, you can:</p>
   <ul>
     <li><strong>Export</strong> a full JSON backup of your data</li>
+    <li><strong>Erase</strong> all your workouts and routines, and keep your account</li>
     <li><strong>Delete</strong> your account, which permanently removes your workout data, routines, settings and profile</li>
   </ul>
   <p><strong>Deleting without opening the app:</strong> email <a href="mailto:saviorfitlogger1234@gmail.com?subject=Delete%20my%20SaviorFit%20data">saviorfitlogger1234@gmail.com</a> from the email address on your account with the subject &ldquo;Delete my SaviorFit data&rdquo; and we'll delete your account and its data.</p>
+  <p><strong>Erasing data but keeping your account:</strong> use use Erase all data in the Android app's Settingsldquo;Erase all data&rdquo; in Settings, or email the same address and tell us what to remove.</p>
   <p><strong>What we keep after deletion:</strong> a small record that a free trial has already been used with your email address and account ID, so the free trial can't be claimed again. It contains no workout data. Google Play also keeps payment records under their own policies and legal obligations.</p>
 
   <h2>5. Data security</h2>
